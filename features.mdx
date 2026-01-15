@@ -1,0 +1,141 @@
+---
+title: Core Features of Rawtercore
+description: Dive into the essential tools for organizing, editing, and collaborating on project documentation.
+---
+
+## Overview
+
+Rawtercore provides powerful features to streamline your documentation workflow. You organize content hierarchically, collaborate with teams seamlessly, track changes with version history, and customize spaces to match your branding. These tools help you maintain structured, up-to-date docs for any project.
+
+<Columns cols={3}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with folders, tags, and search.
+  </Card>
+  <Card title="Collaboration" icon="users" href="#collaboration">
+    Share, review, and co-edit in real time.
+  </Card>
+  <Card title="Version History" icon="git-branch" href="#version-history">
+    Track every change and revert when needed.
+  </Card>
+</Columns>
+
+## Document Organization
+
+Organize your documentation using intuitive methods like nested folders, tags, and full-text search. Create hierarchies for complex projects or flat structures for simple ones.
+
+<Tabs>
+  <Tab title="Folders" icon="folder">
+    Nest pages under parent folders for logical grouping.
+    
+    <Steps>
+      <Step title="Create Folder" icon="plus">
+        Click the new folder button in the sidebar.
+      </Step>
+      <Step title="Drag and Drop" icon="move">
+        Drag pages into folders to reorganize.
+      </Step>
+      <Step title="Rename" icon="edit">
+        Right-click a folder and select rename.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Tags" icon="tag">
+    Apply tags for cross-folder categorization.
+    
+    ```javascript
+    // Example tag usage in page frontmatter
+    ---
+    tags: ["api", "sdk", "v2"]
+    ---
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Combine folders and tags for hybrid organization. Search filters by both for quick navigation.
+</Callout>
+
+```mermaid
+graph TD
+    A[Root Space] --> B[API Docs]
+    A --> C[User Guide]
+    B --> D[Endpoints]
+    B --> E[SDKs]
+    C --> F[Quickstart]
+    D --> G[GET /users]
+```
+
+## Collaboration and Sharing
+
+Invite team members to collaborate with granular permissions. Share public links or embed docs in your site.
+
+<CodeGroup tabs="Invite,Share Link">
+  ```javascript
+  // API invite example (for integrations)
+  await rawtercore.inviteUser({
+    email: "team@company.com",
+    role: "editor"
+  });
+  ```
+  ```javascript
+  // Generate shareable link
+  const link = rawtercore.generateShareLink({
+    pageId: "doc-123",
+    access: "public"
+  });
+  console.log(link); // https://docs.example.com/share/doc-123
+  ```
+</CodeGroup>
+
+Set roles like viewer, editor, or admin to control access.
+
+## Version History Tracking
+
+Every edit creates a version snapshot. You review diffs, restore previous versions, or branch for experiments.
+
+<Steps>
+  <Step title="View History" icon="clock">
+    Open a page and click the history icon.
+  </Step>
+  <Step title="Compare Changes" icon="git-compare">
+    Select two versions to see side-by-side diffs.
+  </Step>
+  <Step title="Restore" icon="refresh-cw">
+    Click restore on any version to revert.
+  </Step>
+</Steps>
+
+<Expandable title="Advanced Branching" default-open="false">
+  Create branches for major updates without affecting the main doc space.
+  
+  ```bash
+  rawtercore branch create "release-v2"
+  rawtercore merge "release-v2" --main
+  ```
+</Expandable>
+
+## Customization of Doc Spaces
+
+Tailor your space with custom themes, logos, and layouts. Apply your brand color `#3B82F6` for a professional look.
+
+| Option | Description | Default |
+|--------|-------------|---------|
+| Primary Color | Set accent color | `#3B82F6` |
+| Logo | Upload custom logo | Rawtercore logo |
+| Layout | Sidebar or top nav | Sidebar |
+| Custom CSS | Add site-wide styles | None |
+
+<Callout kind="info">
+  Save customizations as templates for new spaces.
+</Callout>
+
+## Next Steps
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Set up your first doc space.
+  </Card>
+  <Card title="Advanced Guides" icon="book-open" href="/guides">
+    Explore integrations and APIs.
+  </Card>
+</Columns>

@@ -1,0 +1,120 @@
+---
+title: Getting Started with Rawtercore
+description: Learn how to set up your account and create your first documentation space quickly.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have the following:
+
+<Callout kind="info">
+
+- A modern web browser (Chrome, Firefox, Safari, or Edge)
+- An email address for account verification
+- Optional: GitHub account for version control integration
+
+</Callout>
+
+## Step 1: Sign Up for Rawtercore
+
+Follow these steps to create your account.
+
+<Steps>
+  <Step title="Visit the Dashboard" icon="monitor">
+    Navigate to `https://dashboard.example.com` in your browser.
+  </Step>
+  <Step title="Register" icon="user-plus">
+    Click **Sign Up** and enter your email, password, and display name.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox and click the verification link.
+  </Step>
+  <Step title="Complete Onboarding" icon="check-circle">
+    Select your use case (e.g., "Project Documentation") and set your preferences.
+  </Step>
+</Steps>
+
+## Step 2: Create Your First Documentation Space
+
+Once logged in, set up a new space for your project.
+
+<Steps>
+  <Step title="New Space" icon="plus">
+    Click **New Space** in the top-right corner.
+  </Step>
+  <Step title="Configure Space" icon="settings">
+    Enter a name like "My Project Docs", add a description, and choose visibility (public/private).
+  </Step>
+  <Step title="Initialize" icon="rocket">
+    Select **Create** to generate the default structure with `introduction.mdx` and `quickstart.mdx`.
+  </Step>
+</Steps>
+
+## Interface Tour
+
+Rawtercore's interface includes key areas for efficient documentation management.
+
+<Tabs>
+  <Tab title="Sidebar" icon="sidebar">
+    Use the sidebar to navigate spaces, documents, and settings. Drag to reorder files.
+  </Tab>
+  <Tab title="Editor" icon="edit-3">
+    The split-pane editor shows Markdown/MDX source on the left and live preview on the right.
+  </Tab>
+  <Tab title="Preview" icon="eye">
+    Preview renders components like `<Callout>` and code blocks in real-time.
+  </Tab>
+</Tabs>
+
+## Step 3: Create Your First Document
+
+Add a new MDX file to your space.
+
+<Steps>
+  <Step title="New Document" icon="file-plus">
+    In your space, click **New Document** and name it `api-reference.mdx`.
+  </Step>
+  <Step title="Add Content" icon="code">
+    Paste the following starter MDX. Notice how it uses frontmatter and components.
+  </Step>
+  <Step title="Preview and Publish" icon="globe">
+    Switch to preview mode, then click **Publish** to make it live.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="MDX">
+````mdx
+---
+title: API Reference
+description: Rawtercore API endpoints.
+---
+
+## Authentication
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+````
+</CodeGroup>
+
+## Next Steps
+
+Explore more features to enhance your documentation.
+
+<Columns cols={3}>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your API integrations.
+  </Card>
+  <Card title="Advanced Components" icon="puzzle" href="/introduction">
+    Master custom MDX components.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with releases.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+
+Ready to build? Customize your space theme with brand color `#3B82F6` in settings. For help, check the sidebar search or contact support.
+
+</Callout>

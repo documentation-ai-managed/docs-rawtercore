@@ -1,0 +1,155 @@
+---
+title: Integrations and Extensions
+description: Connect Rawtercore with external tools to streamline your documentation workflow.
+---
+
+## Overview
+
+Rawtercore supports seamless integrations with popular third-party services, webhooks for real-time notifications, dedicated API endpoints for custom automations, and exports to various formats. You can extend your documentation workflow by connecting tools like Slack for alerts, GitHub for version control syncs, and Zapier for no-code automations. Use webhooks to notify external systems on document updates, leverage the REST API for programmatic access, and export content as PDF, Markdown, or HTML for sharing.
+
+<Callout kind="tip">
+  Start with the [dashboard](https://dashboard.example.com) to manage all integrations from one place.
+</Callout>
+
+## Third-Party Integrations
+
+Connect Rawtercore to external apps to automate workflows. Available integrations include notification services, version control, and automation platforms.
+
+<Columns cols={3}>
+  <Card title="Slack" icon="message-circle" href="https://slack.com/apps" target="_blank">
+    Send document update notifications to Slack channels.
+  </Card>
+  <Card title="GitHub" icon="github" href="https://github.com" target="_blank">
+    Sync documentation repos with automatic pushes on changes.
+  </Card>
+  <Card title="Zapier" icon="zap" href="https://zapier.com" target="_blank">
+    Build no-code workflows with 5000+ apps.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Set up webhooks to receive real-time events like document creation or updates. Navigate to your project settings in the dashboard and add a new webhook endpoint.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    In the dashboard, go to <strong>Project Settings</strong> > <strong>Webhooks</strong>. Click <strong>Add Webhook</strong>.
+  </Step>
+  <Step title="Configure Endpoint" icon="settings">
+    Enter your webhook URL, such as `https://your-webhook-url.com/webhook`, and select events like `document.updated`.
+  </Step>
+  <Step title="Test Delivery" icon="play">
+    Trigger a test event and verify the payload arrives at your endpoint.
+  </Step>
+</Steps>
+
+Here is a sample webhook payload:
+
+```json
+{
+  "event": "document.updated",
+  "project_id": "proj_123abc",
+  "document_id": "doc_456def",
+  "timestamp": "2024-10-15T10:30:00Z",
+  "changes": {
+    "title": "Updated Title",
+    "content": "New content added"
+  }
+}
+```
+
+## API Endpoints for Automation
+
+Automate documentation tasks using Rawtercore's REST API at `https://api.example.com/v1`. Authenticate requests with your API key.
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer `{YOUR_API_KEY}`.
+</ParamField>
+
+<ParamField path="projects/{projectId}/documents" param-type="string" required="true">
+  Project ID from your dashboard.
+</ParamField>
+
+Example: Create a new document.
+
+<Request tabs="cURL,JavaScript">
+  ```bash
+  curl -X POST https://api.example.com/v1/projects/proj_123abc/documents \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "title": "New Doc",
+      "content": "Initial content"
+    }'
+  ```
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/projects/proj_123abc/documents', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title: 'New Doc',
+      content: 'Initial content'
+    })
+  });
+  const data = await response.json();
+  ```
+</Request>
+
+<Response tabs="200">
+  ```json
+  {
+    "id": "doc_456def",
+    "title": "New Doc",
+    "status": "created"
+  }
+  ```
+</Response>
+
+## Export to Other Formats
+
+Export your documentation to share or archive in different formats. Use the API or dashboard export feature.
+
+<Tabs>
+  <Tab title="PDF" icon="file-text">
+    Export single pages or entire projects as PDF.
+    
+    ```bash
+    curl -X GET "https://api.example.com/v1/projects/proj_123abc/export/pdf" \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      --output docs.pdf
+    ```
+  </Tab>
+  <Tab title="Markdown" icon="file">
+    Get raw Markdown for GitHub or static sites.
+    
+    ```bash
+    curl -X GET "https://api.example.com/v1/documents/doc_456def/export/md" \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      --output docs.md
+    ```
+  </Tab>
+  <Tab title="HTML" icon="code">
+    Export as static HTML for embedding.
+    
+    ```bash
+    curl -X GET "https://api.example.com/v1/projects/proj_123abc/export/html" \
+      -H "Authorization: Bearer YOUR_API_KEY" \
+      --output docs.html
+    ```
+  </Tab>
+</Tabs>
+
+<Callout kind="info">
+  Exports are rate-limited to 10 per hour. Upgrade your plan for higher limits.
+</Callout>
+
+## Best Practices
+
+- Secure your webhooks with HMAC signatures.
+- Use environment variables for `{YOUR_API_KEY}` in production.
+- Test integrations in a staging project first.
+
+These integrations help you build a connected documentation ecosystem tailored to your needs.

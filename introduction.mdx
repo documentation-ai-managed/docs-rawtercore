@@ -1,0 +1,117 @@
+---
+title: Introduction to Rawtercore
+description: Get an overview of Rawtercore, a platform for organizing and managing project documentation, including key features and navigation.
+---
+
+## Overview
+
+Rawtercore provides a centralized space to organize, manage, and collaborate on your project documentation. You create structured documentation sites with version control, real-time editing, and powerful search. Scale from small team wikis to comprehensive API references without complexity.
+
+<Callout kind="tip">
+  Bookmark this page as your entry point. Explore key features below and jump into the <a href="/quickstart">Quickstart</a> to build your first docs site.
+</Callout>
+
+## Key Features
+
+Rawtercore stands out with intuitive tools for documentation workflows. Organize content hierarchically, collaborate seamlessly, and customize appearances to match your brand.
+
+<Columns cols={3}>
+  <Card title="Hierarchical Organization" icon="folder-tree" href="#organization">
+    Build nested pages, sections, and sidebars. Drag-and-drop to restructure without breaking links.
+  </Card>
+  <Card title="Real-Time Collaboration" icon="users" href="#collaboration">
+    Invite team members, edit simultaneously, and track changes with Git-like versioning.
+  </Card>
+  <Card title="Advanced Search & AI" icon="search" href="#search">
+    Full-text search across all docs. AI-powered summaries and question-answering on your content.
+  </Card>
+</Columns>
+
+## Get Started in 3 Steps
+
+Follow these steps to launch your first documentation project. No credit card required for the free tier.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit the dashboard at `https://dashboard.example.com/signup` and create your account with email or GitHub.
+  </Step>
+  <Step title="Create a Project" icon="plus">
+    Click "New Project" and select a template like API Docs or Team Wiki.
+  </Step>
+  <Step title="Publish Your First Page" icon="rocket">
+    Edit the default page with Markdown or our visual editor, then hit Publish.
+  </Step>
+</Steps>
+
+Integrate programmatically with our REST API. Here's how to create a new document:
+
+<CodeGroup tabs="JavaScript,cURL">
+  ````javascript
+  const response = await fetch('https://api.example.com/v1/docs', {
+    method: 'POST',
+    headers: {
+      'Authorization': 'Bearer YOUR_API_KEY',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      title: 'My First Doc',
+      content: '# Hello Rawtercore\nStart editing here.',
+      projectId: 'proj_123abc'
+    })
+  });
+  const doc = await response.json();
+  console.log(doc.id);
+  ````
+
+  ````bash
+  curl -X POST https://api.example.com/v1/docs \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+      "title": "My First Doc",
+      "content": "# Hello Rawtercore\nStart editing here.",
+      "projectId": "proj_123abc"
+    }'
+  ````
+</CodeGroup>
+
+## Quick Navigation
+
+Access core guides directly:
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up and publish in under 5 minutes.
+  </Card>
+  <Card title="Authentication" icon="shield" href="/authentication">
+    Secure your projects with API keys and OAuth.
+  </Card>
+  <Card title="Configuration" icon="settings" href="/configuration">
+    Customize themes, SEO, and integrations.
+  </Card>
+  <Card title="Changelog" icon="git-branch" href="/changelog">
+    Stay updated with the latest releases.
+  </Card>
+</Columns>
+
+## Common Use Cases
+
+Tailor Rawtercore to your needs with these scenarios.
+
+<Tabs>
+  <Tab title="API Documentation" icon="code">
+    Host interactive API references with embedded request examples. Sync with OpenAPI specs automatically.
+  </Tab>
+  <Tab title="Team Wikis" icon="book-open">
+    Centralize internal knowledge bases. Use permissions to control access by role.
+  </Tab>
+  <Tab title="Product Onboarding" icon="play-circle">
+    Guide users through features with step-by-step docs, videos, and checklists.
+  </Tab>
+</Tabs>
+
+<Expandable title="Advanced Integrations" default-open="false">
+  Connect to GitHub for version sync, Slack for notifications, or Vercel for deployments. Use webhooks at `https://api.example.com/v1/webhooks` to trigger builds on content changes.
+</Expandable>
+
+Rawtercore scales with your projects. Start simple and unlock enterprise features like SSO and custom domains as you grow.

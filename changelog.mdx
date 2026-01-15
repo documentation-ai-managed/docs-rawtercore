@@ -1,0 +1,109 @@
+---
+title: Changelog
+description: Review the latest updates, new features, and improvements in Rawtercore.
+---
+
+## Recent Updates
+
+Stay informed about Rawtercore's evolution. You access release notes here, including new features, bug fixes, and breaking changes. Each release delivers enhancements to streamline your documentation workflows.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Added real-time collaboration for docs, enabling multiple users to edit simultaneously with live cursors.
+- Introduced custom themes with CSS variables support, letting you define colors like `{--brand-color: #3B82F6}`.
+
+## Improvements
+
+- Enhanced search performance by `>50%` for large doc sites.
+- Optimized MDX parsing for faster builds.
+
+## Bug Fixes
+
+- Fixed rendering issues with nested `<CodeGroup>` components.
+- Resolved hydration mismatches in client-side navigation.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Integrated `<Video>` and `<Iframe>` components for richer media embeds.
+- Added `ParamField` and `ResponseField` for improved API documentation.
+
+## Bug Fixes
+
+- Corrected escaping of special characters like `{` and `<` in prose text.
+- Patched Mermaid diagram rendering to prevent parsing errors.
+
+## Improvements
+
+- Updated Lucide icon library to latest version.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## Initial Release
+
+- Core MDX documentation engine with full component support.
+- Built-in support for `<Steps>`, `<Tabs>`, `<Columns>`, and more.
+- YAML frontmatter validation to prevent common parsing errors.
+
+## Breaking Changes
+
+- Migrated to strict JSX attribute rules: always use double quotes for strings.
+
+</Update>
+
+## Migration Guide
+
+Upgrading Rawtercore? Follow these steps to ensure a smooth transition.
+
+<Steps>
+  <Step title="Backup Your Site" icon="database">
+    Export your current docs to avoid data loss.
+  </Step>
+  <Step title="Update Dependencies" icon="package">
+    <CodeGroup tabs="npm,yarn">
+````bash
+npm install rawtercore@latest
+````
+````bash
+yarn add rawtercore@latest
+````
+    </CodeGroup>
+  </Step>
+  <Step title="Review Breaking Changes" icon="alert-triangle">
+    Check v1.0.0 notes above. Update attributes like `title="Text"` (double quotes only).
+  </Step>
+  <Step title="Test Parsing" icon="play">
+    Run your build and scan for `{` or `<` escaping issues.
+  </Step>
+</Steps>
+
+<Callout kind="alert">
+  Always wrap special characters like `{variable}` or `<100ms` in backticks to prevent MDX parsing errors.
+</Callout>
+
+## Upcoming Features
+
+Preview what's next for Rawtercore. These enhancements focus on developer experience.
+
+<Columns cols={3}>
+  <Card title="AI Assistant" icon="bot" href="#">
+    Auto-generate docs from code comments.
+  </Card>
+  <Card title="Versioned Docs" icon="git-branch" href="#">
+    Publish multiple doc versions side-by-side.
+  </Card>
+  <Card title="Analytics" icon="bar-chart-3" href="#">
+    Track popular pages and search queries.
+  </Card>
+</Columns>
+
+## Stay Updated
+
+Subscribe to our RSS feed or join the community Discord for instant notifications. You report issues via GitHub and suggest features in discussions. Rawtercore evolves with your feedback.
